@@ -1,0 +1,100 @@
+﻿<Window x:Class="EventosBDD_CesarMartin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EventosBDD_CesarMartin"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="700" Width="1000"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen">
+    
+    <Window.Resources>
+        
+
+        
+
+        <Style TargetType="StackPanel" x:Key="izquierda">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+
+        
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Background" Value="#e6aa75"/>
+        </Style>
+    </Window.Resources>
+    
+    
+    <Border HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+        <Border.Background>
+            <ImageBrush ImageSource="/img/fondo.png" Opacity="0.8"/>
+        </Border.Background>
+        <Grid>
+
+            
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="120"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Grid.RowSpan="2" Background="#CC000000">
+                
+                
+                <StackPanel  Style="{StaticResource izquierda}">
+                   
+                    <Label Content="Filtrar por lugar" Margin="0 0 0 10"/>
+                    <ComboBox Background="#e6aa75" x:Name="cbCiudades" SelectionChanged="ciudades_SelectionChanged" Margin="0 0 0 10"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Label Content="Ordenar por fecha" Margin="0 0 0 10"/>
+                        <CheckBox x:Name="cbfecha" IsChecked="False" Checked="cbfecha_Checked" Margin="5 10"/>
+                    </StackPanel>
+                    <Button x:Name="btBorrarFiltros" Click="btBorrarFiltros_Click" Style="{StaticResource cabecera}" Visibility="Hidden">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="/img/delete.png" Height="20" Width="20" VerticalAlignment="Center" Margin="5 0 5 0"/>
+                                <TextBlock Text="Borrar filtro" Foreground="White" VerticalAlignment="Center" Margin="0 0 5 0"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1" Background="#CC000000">
+                <StackPanel VerticalAlignment="Center"  HorizontalAlignment="Right" Orientation="Horizontal" >
+                    <Button Name="administrar" Opacity="1" Style="{StaticResource cabecera}" Margin="0 0 40 2" Click="administrar_Click">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <Image x:Name="foto" Source="/img/lapiz.png" Height="20" Width="20" VerticalAlignment="Center" Margin="5 0 5 0"/>
+                                <TextBlock Text="Administrar" Foreground="White" VerticalAlignment="Center" Margin="0 0 5 0"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1" Grid.Column="1" Name="principal"  Background="#A0000000">
+                <ListView x:Name="lvInicio" VerticalAlignment="Center" HorizontalAlignment="Center" Height="300" Background="Transparent" BorderThickness="0" >
+                    <ListView.View>
+                        <GridView >
+                            <GridViewColumn Header="Nombre" DisplayMemberBinding="{Binding Nombre}" Width="170" />
+                            <GridViewColumn Header="Escenario" DisplayMemberBinding="{Binding Escenario.Nombre}" Width="170" />
+                            <GridViewColumn Header="Ciudad" DisplayMemberBinding="{Binding Escenario.Ciudad}" Width="100" />
+                            <GridViewColumn Header="Artista" DisplayMemberBinding="{Binding Artista.Nombre}" Width="100" />
+                            <GridViewColumn Header="Fecha" DisplayMemberBinding="{Binding Fecha,StringFormat=d}" Width="100"/>
+                        </GridView>
+                    </ListView.View>
+                    
+                </ListView>
+            </Grid>
+              
+        </Grid>
+    </Border>
+    
+</Window>

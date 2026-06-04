@@ -1,0 +1,66 @@
+﻿<Window x:Class="EventosBDD_CesarMartin.Ventanas.ActualizarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EventosBDD_CesarMartin.Ventanas"
+        mc:Ignorable="d"
+        Title="Actualizar" Height="300" Width="410" WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.Background>
+            <ImageBrush ImageSource="/img/fondo.png" >
+               
+            </ImageBrush>
+        </Grid.Background>
+        
+
+        
+
+        <Grid Background="#CC000000">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2"  x:Name="txInfo" FontSize="16" Foreground="White"
+ FontWeight="Bold"
+ HorizontalAlignment="Center"
+/>
+
+            <StackPanel Grid.Row="1" Grid.Column="0" Margin="20">
+                <Label Content="Nombre"/>
+                <TextBox x:Name="tbNombre"/>
+
+                <Label Content="Escenario"/>
+                <ComboBox x:Name="cbEscenario" SelectionChanged="cbEscenario_SelectionChanged"/>
+
+                <Label Content="Ciudad"/>
+                <TextBox x:Name="tbCiudad" IsReadOnly="True"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="1" Margin="20">
+                <Label Content="Fecha"/>
+                <DatePicker Name="dpFecha"/>
+
+                <Label Content="Artista"/>
+                <TextBox x:Name="cbArtista" IsReadOnly="True"/>
+
+                <Button Style="{StaticResource cabecera}" Name="btUpdate" Click="btUpdate_Click"  Margin="0 20 0 10">
+                    <Button.Content>
+                        <StackPanel Orientation="Horizontal">
+                            <Image  Source="/img/lapiz.png" Height="20" Width="20" VerticalAlignment="Center" Margin="5 0 5 0"/>
+                            <TextBlock Text="Actualizar" Foreground="White" VerticalAlignment="Center" Margin="0 0 5 0"/>
+                        </StackPanel>
+                    </Button.Content>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+    </Grid>
+</Window>
